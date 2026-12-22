@@ -29,7 +29,8 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 
-public final class RexDoctor extends JavaPlugin implements Listener {
+// Not final, because the mocked server in the tests extends it.
+public class RexDoctor extends JavaPlugin implements Listener {
 
     public static final String USE = "rexdoctor.use";
     public static final String NOTIFY = "rexdoctor.notify";
