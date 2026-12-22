@@ -1,0 +1,97 @@
+# RexDoctor configuration
+# Messages accept MiniMessage, legacy & codes, &#RRGGBB and #RRGGBB. An empty message is not sent.
+# Reload updates this file with any missing keys.
+
+config-version: 1
+
+checkup:
+  # How long /doctor watches the server before it answers. Longer is more accurate.
+  profile-seconds: 15
+  # Milliseconds between two looks at what the server is doing.
+  sample-interval-millis: 4
+  # How many log files are read, newest first. 1 is only latest.log.
+  log-files: 1
+  # How much of each log file is read. For long logs, the newest part counts.
+  log-megabytes: 20
+  # Crash reports older than this many days are ignored.
+  crash-days: 7
+
+# The black box. When a tick takes too long, the doctor records what was running.
+# It does nothing while the server runs well. Not available on Folia.
+spikes:
+  enabled: true
+  # A tick has to take at least this long to be recorded. A normal tick stays below 50.
+  min-millis: 250
+  # Lag right after a start is normal and ignored for this long.
+  warmup-seconds: 60
+  # How many spikes are remembered.
+  keep: 50
+  # Tell the console and staff with rexdoctor.notify about a spike.
+  notify: true
+  # After a notice, stay quiet for this long. Spikes are still recorded.
+  notify-cooldown-seconds: 300
+
+# After a crash, explain it in the console and to the first staff member who joins.
+explain-last-crash: true
+
+# Every checkup is also saved as a web page in plugins/RexDoctor/reports. Nothing is uploaded.
+reports:
+  enabled: true
+  # The oldest reports are deleted when there are more than this.
+  keep: 20
+
+findings-per-page: 8
+
+messages:
+  prefix: "<#f75634><bold>RexDoctor</bold> <dark_gray>» "
+  no-permission: "{prefix}<red>You do not have permission to do that."
+  busy: "{prefix}<yellow>The doctor is still busy with another patient. Try again in a moment."
+  failed: "{prefix}<red>That did not work: <gray>{reason}"
+  reloaded: "{prefix}<green>Config reloaded."
+
+  checkup-start: "{prefix}<gray>Examining the server. This takes about <white>{seconds} <gray>seconds."
+  reading-logs: "{prefix}<gray>Reading the log..."
+  reading-crashes: "{prefix}<gray>Reading crash reports..."
+  spark-start: "{prefix}<gray>Downloading the spark profile..."
+  spark-usage: "{prefix}<gray>Usage: <white>/doctor spark https://spark.lucko.me/abc123"
+  result: "{prefix}<white>{verdict}<gray>, <#f75634>{score}<gray> of 100. <red>{critical} critical<gray>, <yellow>{warnings} warnings<gray>, <aqua>{tips} tips"
+  report: "{prefix}<gray>Full report: <white>{file}"
+  nothing-found: "{prefix}<green>Nothing found."
+  no-checkup: "{prefix}<gray>There is no result yet. Run <white>/doctor <gray>first."
+  no-such-finding: "{prefix}<red>There is no finding number {number}."
+
+  finding-critical: "<dark_gray>{number}. <red><bold>!</bold> <white>{title} <dark_gray>({category})"
+  finding-warning: "<dark_gray>{number}. <yellow><bold>!</bold> <white>{title} <dark_gray>({category})"
+  finding-tip: "<dark_gray>{number}. <aqua><bold>+</bold> <gray>{title} <dark_gray>({category})"
+  finding-info: "<dark_gray>{number}. <gray><bold>i</bold> <gray>{title} <dark_gray>({category})"
+  finding-hover: "<gray>{explanation}<newline><newline><#f75634>Click to see what to do"
+  next-page: "<gray>Page <white>{page}<gray>/<white>{pages}<gray>. <#f75634>Click here or type /doctor list {next}"
+
+  show-explanation: "<gray>{text}"
+  show-step: "<#f75634>> <white>{text}"
+  show-evidence: "<dark_gray>  {text}"
+
+  lag-start: "{prefix}<gray>Watching the server for <white>{seconds} <gray>seconds."
+  lag-idle: "{prefix}<green>The server had nothing to do in that time."
+  lag-header: "{prefix}<gray>The server was busy <white>{load}<gray> of the time. This is what it did:"
+  lag-plugin: "<#f75634>{share} <white>{name} <gray>{millis} per tick, {detail}"
+  lag-server: "<#f75634>{share} <gray>{name} <dark_gray>{millis} per tick"
+
+  spikes-off: "{prefix}<gray>Lag spikes are not recorded. Turn on <white>spikes.enabled<gray> in the config. Folia does not support it."
+  spikes-none: "{prefix}<green>No tick took longer than {millis}ms so far."
+  spikes-header: "{prefix}<gray>Recorded lag spikes: <white>{amount}<gray>. The newest ones:"
+  spikes-line: "<dark_gray>{time} <red>{length} <gray>{reason}"
+  spike-notice: "{prefix}<yellow>Lag spike of {length}: <white>{reason}<gray>. See <white>/doctor spikes"
+  crash-notice: "{prefix}<red>The server crashed before this start. <white>{title}<gray>. See <white>/doctor crash"
+
+  help:
+    - "<#f75634><bold>RexDoctor"
+    - "<white>/doctor <gray>examines everything and writes a report"
+    - "<white>/doctor lag [seconds] <gray>shows what the server spends its time on"
+    - "<white>/doctor spikes <gray>shows recorded lag spikes and their reasons"
+    - "<white>/doctor logs <gray>explains the errors in the log"
+    - "<white>/doctor crash <gray>explains recent crashes"
+    - "<white>/doctor spark <link> <gray>explains a spark profile"
+    - "<white>/doctor list [page] <gray>shows the last findings again"
+    - "<white>/doctor show <number> <gray>shows one finding and what to do about it"
+    - "<white>/doctor reload <gray>reloads the config"

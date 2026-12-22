@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{title}} | RexDoctor</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f3f6f7; --sheet: #ffffff; --ink: #14242c; --muted: #566a74; --rule: #d5dee2; --grid: #e3eaed;
+  --rex: #d9421f; --critical: #c22f1c; --warning: #9a6200; --tip: #17677f; --good: #2c7a4b; --info: #566a74; --server: #9fb2bb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d161c; --sheet: #14212a; --ink: #e6eef1; --muted: #93a8b3; --rule: #263843; --grid: #1a2a34;
+    --rex: #f75634; --critical: #ff7a63; --warning: #f0b24a; --tip: #6cc3dc; --good: #6fce95; --info: #93a8b3; --server: #48606d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 940px; margin: 0 auto; padding: 40px 24px 64px; }
+h1, h2, h3, h4, p, dl, dd, figure, ol { margin: 0; }
+header { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 28px; align-items: center; --state: var(--good); }
+header.critical { --state: var(--critical); }
+header.warning { --state: var(--warning); }
+.score b { display: block; font-size: 88px; line-height: .9; font-weight: 750; letter-spacing: -.04em; color: var(--state); font-variant-numeric: tabular-nums; }
+.score span, .meta, .software, figcaption, .vitals dt, .vitals span { color: var(--muted); font-size: 14px; }
+h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.meta { text-align: right; }
+.strip { margin: 32px 0 20px; }
+.strip svg { display: block; width: 100%; height: 150px; background-color: var(--sheet); border: 1px solid var(--rule); border-radius: 4px;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 15px 15px; }
+.strip polyline { fill: none; stroke: var(--rex); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.strip line { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+figcaption { margin-top: 8px; }
+.vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 16px 18px; margin-top: 28px; }
+.vitals b { display: block; font-size: 24px; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums; }
+.software { margin-top: 16px; overflow-wrap: anywhere; }
+section { margin-top: 48px; }
+h2 { font-size: 22px; letter-spacing: -.01em; margin-bottom: 12px; }
+.finding { background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; margin-top: 10px; --state: var(--info); }
+.finding.critical { --state: var(--critical); }
+.finding.warning { --state: var(--warning); }
+.finding.tip { --state: var(--tip); }
+summary { display: grid; grid-template-columns: 104px 1fr auto; gap: 4px 12px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline: 2px solid var(--rex); outline-offset: 2px; }
+.tag { color: var(--state); font-weight: 650; font-size: 14px; }
+h3 { font-size: 17px; font-weight: 620; line-height: 1.35; overflow-wrap: anywhere; }
+.category { color: var(--muted); font-size: 14px; }
+.details { padding: 0 18px 18px 134px; }
+.details p, .details li { max-width: 66ch; }
+h4 { font-size: 15px; margin: 14px 0 4px; }
+ol { padding-left: 20px; }
+li + li { margin-top: 4px; }
+code { font: .9em ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; background: var(--grid); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 14px 0 0; padding: 12px 14px; background: var(--paper); border-radius: 4px; font: 13px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+a { color: var(--rex); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.bars { margin-top: 12px; }
+.bars th { width: 34%; font-weight: 600; }
+.bars small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+.bars td:not(.bar) { white-space: nowrap; width: 1%; }
+.bars i { display: block; height: 14px; border-radius: 2px; background: var(--server); }
+.bars .plugin i { background: var(--rex); }
+.key { color: var(--muted); margin-left: 12px; white-space: nowrap; }
+.key::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; background: var(--server); }
+.key.plugin::before { background: var(--rex); }
+.spikes thead th { color: var(--muted); font-weight: 500; font-size: 14px; }
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  main { padding: 24px 16px 48px; }
+  header { grid-template-columns: auto 1fr; }
+  .score b { font-size: 64px; }
+  h1 { font-size: 25px; }
+  .meta { grid-column: 1 / -1; text-align: left; }
+  summary { grid-template-columns: 1fr auto; padding: 14px; }
+  summary h3 { grid-column: 1 / -1; grid-row: 2; }
+  .details { padding: 0 14px 16px; }
+  .bars td:last-child { display: none; }
+}
+@media print { body { background: none; } .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+{{body}}
+<footer>Written by <a href="https://github.com/rexsystems/RexDoctor">RexDoctor</a>. IP addresses and passwords it recognized are hidden. Player and plugin names are not, so read the page before you share it.</footer>
+</main>
+</body>
+</html>

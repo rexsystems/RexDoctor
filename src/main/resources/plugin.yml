@@ -1,0 +1,33 @@
+name: RexDoctor
+version: '${project.version}'
+main: me.rexsystems.rexDoctor.RexDoctor
+api-version: '1.21'
+folia-supported: true
+load: STARTUP
+authors: [RexSystems]
+description: Finds out what is wrong with your server and tells you in plain words
+website: https://rexsystems.me
+
+commands:
+  rexdoctor:
+    description: Examine the server
+    aliases: [doctor, rd]
+    usage: /rexdoctor <checkup|lag|spikes|logs|crash|spark|list|show|help|reload>
+
+permissions:
+  rexdoctor.use:
+    description: Run checkups and read the results
+    default: op
+  rexdoctor.notify:
+    description: Get told about lag spikes and the last crash
+    default: op
+  rexdoctor.reload:
+    description: Reload RexDoctor
+    default: op
+  rexdoctor.admin:
+    description: Every RexDoctor permission
+    default: op
+    children:
+      rexdoctor.use: true
+      rexdoctor.notify: true
+      rexdoctor.reload: true
