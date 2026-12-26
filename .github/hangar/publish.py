@@ -229,8 +229,9 @@ def main():
             time.sleep(10)
         if project is None:
             die("Project was created but cannot be read back")
-        save_icon(project["namespace"]["slug"])
     slug = project["namespace"]["slug"]
+    if created or project.get("visibility") == "new":
+        save_icon(slug)
     upload(owner, slug, version, jars)
     project = get_project(owner)
     vis = project.get("visibility")
