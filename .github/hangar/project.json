@@ -1,0 +1,27 @@
+{
+  "name": "RexDoctor",
+  "repo": "rexsystems/RexDoctor",
+  "description": "Finds out what is wrong with your server and tells you in plain words",
+  "category": "admin_tools",
+  "keywords": [
+    "diagnostics",
+    "lag",
+    "performance",
+    "timings",
+    "spark"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
